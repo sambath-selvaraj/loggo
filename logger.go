@@ -2,6 +2,7 @@ package loggo
 
 import (
 	"bufio"
+	"context"
 	"encoding/json"
 	"log"
 	"log/slog"
@@ -211,7 +212,7 @@ func (l *Logger) log(level slog.Level, msg string, attrs ...any) {
 
 	l.logMu.Lock()
 	log.Printf("[DEBUG] Writing log entry: %s", msg)
-	l.instance.Log(nil, level, msg, attrs...)
+	l.instance.Log(context.TODO(), level, msg, attrs...)
 	if l.bufWriter != nil {
 		if err := l.bufWriter.Flush(); err != nil {
 			log.Printf("failed to flush log buffer: %v", err)
